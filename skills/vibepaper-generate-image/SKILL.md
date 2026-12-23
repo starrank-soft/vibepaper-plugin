@@ -9,7 +9,7 @@ description: >-
 ---
 # Generate an image
 
-Read the `vibepaper-guide` skill first if you have not this session.
+Read [vibepaper-guide](../vibepaper-guide/SKILL.md) before using VibePaper tools.
 
 1. Clarify only what changes the result: subject, style, aspect ratio, and whether there is a reference image. Otherwise pick sensible defaults.
 2. `list_models` with `kind: "image"`. Pick by intent:
@@ -21,5 +21,5 @@ Read the `vibepaper-guide` skill first if you have not this session.
 3. `get_model_schema` → set aspect ratio and size from the schema; `outputCount` 1–4.
 4. Write the prompt as a shot: subject, setting, light, lens or framing, mood, palette (see `vibepaper-cinematic-prompting`).
 5. Reference image: `import_asset_url` or the upload flow, then pass `assetIds`.
-6. `estimate_generation_cost` → confirm if non-trivial → `create_generation` with `wait: true`.
+6. `estimate_generation_cost` → confirm credits → `create_generation` with `wait: true`.
 7. Return each output with the model used and credits spent, and offer one concrete next step (variation, upscale, animate it with `vibepaper-generate-video`).

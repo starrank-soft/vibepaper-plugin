@@ -1,0 +1,65 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vibepaper",
+  "version": "1.1.0",
+  "author": {
+    "name": "VibePaper",
+    "email": "pixelarrayai@gmail.com"
+  },
+  "homepage": "https://vibepaper.io",
+  "repository": "https://github.com/starrank-soft/vibepaper-plugin",
+  "license": "MIT",
+  "description": "Generate and edit images, video and audio with VibePaper. Plan cinematic shots, compare models and estimate credit costs before rendering.",
+  "keywords": [
+    "vibepaper",
+    "ai-video",
+    "ai-video-generator",
+    "text-to-video",
+    "image-to-video",
+    "ai-image",
+    "ai-image-generator",
+    "text-to-image",
+    "image-editing",
+    "upscale",
+    "seedance",
+    "kling",
+    "veo",
+    "wan",
+    "gpt-image",
+    "nano-banana",
+    "seedream",
+    "midjourney",
+    "text-to-speech",
+    "music",
+    "cinematic",
+    "storyboard",
+    "canvas",
+    "generative-media",
+    "grok-bot",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VibePaper",
+        "shortDescription": "Generate images, video and audio with VibePaper.",
+        "developerName": "VibePaper",
+        "category": "Productivity",
+        "websiteURL": "https://vibepaper.io",
+        "privacyPolicyURL": "https://vibepaper.io/privacy",
+        "termsOfServiceURL": "https://vibepaper.io/terms",
+        "defaultPrompt": [
+          "Check my VibePaper credit balance.",
+          "Compare the cost of a five-second clip across two VibePaper video models."
+        ],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "onboardingSkill": "./skills/vibepaper-guide/SKILL.md"
+    }
+  }
+}

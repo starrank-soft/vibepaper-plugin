@@ -1,0 +1,17 @@
+{
+  "name": "vibepaper-plugins",
+  "owner": {
+    "name": "VibePaper",
+    "email": "pixelarrayai@gmail.com"
+  },
+  "metadata": {
+    "description": "Generate and edit images, video and audio with VibePaper. Plan cinematic shots, compare models and estimate credit costs before rendering."
+  },
+  "plugins": [
+    {
+      "name": "vibepaper",
+      "source": "./",
+      "description": "Generate and edit images, video and audio with VibePaper. Plan cinematic shots, compare models and estimate credit costs before rendering."
+    }
+  ]
+}

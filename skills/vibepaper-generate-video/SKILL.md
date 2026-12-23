@@ -3,13 +3,13 @@ name: vibepaper-generate-video
 description: >-
   Generate AI video with VibePaper: text to video and image to video with
   Seedance 2.5, Seedance 2.0, Kling 3.0 Omni, Veo 3.1, Wan 3.0, Vidu q3 Pro,
-  MiniMax Hailuo 2.3, PixVerse V6 or HeyGen avatar video, with sound where the
-  model supports it. Use when the user wants a clip, shot, ad, trailer, b-roll,
-  animation, or wants to animate an image.
+  MiniMax Hailuo 2.3, PixVerse V6, PixVerse V6 Max or HeyGen avatar video,
+  with sound where the model supports it. Use when the user wants a clip,
+  shot, ad, trailer, b-roll, animation, or wants to animate an image.
 ---
 # Generate a video
 
-Read the `vibepaper-guide` skill first if you have not this session.
+Read [vibepaper-guide](../vibepaper-guide/SKILL.md) before using VibePaper tools.
 
 1. Pin down: text-to-video or image-to-video, duration, aspect ratio (16:9, 9:16, 1:1), and whether audio is wanted.
 2. `list_models` with `kind: "video"`, then `get_model_schema` for the candidate. Check which params it actually supports (duration, resolution, audio, first/last frame, references).
