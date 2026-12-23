@@ -29,7 +29,7 @@ When a result misses, change one thing per take and say which: framing, motion, 
 
 ## Storyboards
 
-For a sequence, write 3–6 numbered shots with the same character description, wardrobe and palette in each. Generate the key frame of each shot as an image first, then animate the approved frames with image to video so characters stay consistent.
+For a sequence, write 3–6 numbered shots with the same character description, wardrobe and palette in each. For prompt-only requests, stop here. If the user wants renders, follow [vibepaper-guide](../vibepaper-guide/SKILL.md) to estimate and confirm credits. Generate keyframes first, then animate approved frames.
 
 ## Avoid
 

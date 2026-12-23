@@ -12,16 +12,20 @@ description: >-
 
 VibePaper (vibepaper.io) is a cinematic AI creative workspace. Its MCP server lets an agent run the same image, video, audio and text models the web app offers, charged to the user's VibePaper credits. Jobs made here also show up in the user's VibePaper History under **MCP & CLI**.
 
-## Sign-in
+## Getting started
 
-The connector uses OAuth. The first call opens a VibePaper sign-in and consent page; the user approves once. There is no API key. If tools are missing or every call returns 401, ask the user to reconnect the VibePaper plugin.
+Use the VibePaper tools and skills exposed by the current client. Match the names below to the client's actual tool and skill names, including any namespace prefix. The plugin bundles the skills and connection. No additional installs are needed.
+
+When asked to set up or verify the plugin, check `account_status` once. If authorization is required, direct the user to sign in through the client's VibePaper connection. Never ask for tokens or API keys. After sign-in, retry the read-only check and report the result. Do not start a generation or edit to test the connection.
+
+If the tools are missing, check that the plugin and its MCP server are enabled, then start a new session. If a call returns 401, reconnect VibePaper through the client. Prompt writing alone works without a connection.
 
 ## The core loop
 
 1. `list_models` with `kind` set to `image`, `video`, `audio` or `text`. Never guess a model id; copy it from this list.
 2. `get_model_schema` for the chosen model: allowed params (aspect ratio, duration, resolution, audio, seed…) and pricing.
 3. `estimate_generation_cost` with the exact `model`, `prompt`, `params`, `assetIds` and `outputCount` you plan to submit.
-4. Tell the user the estimate when it is more than a trivial amount, or when a batch or video is involved. Get a yes before spending.
+4. Show the estimated credits, including the total for a batch. Get approval before spending. If the settings change the cost, estimate again.
 5. `create_generation`. Pass `wait: true` for images; for video submit, then `wait_generation_job` (videos can take minutes).
 6. Show the outputs as links or inline media, with the model name and the credits spent.
 
@@ -35,7 +39,7 @@ The connector uses OAuth. The first call opens a VibePaper sign-in and consent p
 
 ## Edits and operations
 
-`list_edit_models` (image edit, expand) and `list_operations` (upscale, cutout, trim, compose, …), then `estimate_edit_cost` → `create_edit` → `wait_edit_job`. `extract_frame` turns a video frame into an image asset.
+`list_edit_models` (image edit, expand) and `list_operations` (upscale, cutout, trim, compose, …), then `estimate_edit_cost` → confirm credits → `create_edit` → `wait_edit_job`. `extract_frame` turns a video frame into an image asset.
 
 ## Credits
 
@@ -43,7 +47,9 @@ The connector uses OAuth. The first call opens a VibePaper sign-in and consent p
 
 ## Canvas
 
-`connect_canvas`, `canvas_read`, `canvas_query`, `canvas_edit`, `canvas_exec` and `import_to_canvas` work on a live VibePaper canvas. Use them only when the user names a canvas or asks to put results on one.
+Only work on a canvas when the user asks. For a new canvas, call `create_canvas` with `canvasName` and a unique `idempotencyKey`. Reuse the key on retries. For an existing canvas, call `connect_canvas` with its `canvasId` or exact `canvasName`. Ask which canvas to use if several match.
+
+Pass `canvas.id` as `canvasId` to `canvas_read`, `canvas_query`, `canvas_edit`, `canvas_exec` or `import_to_canvas`. Share the returned `openUrl`.
 
 ## Errors
 

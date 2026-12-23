@@ -1,0 +1,12 @@
+{
+  "name": "vibepaper",
+  "version": "1.1.0",
+  "description": "Generate and edit images, video and audio with VibePaper. Plan cinematic shots, compare models and estimate credit costs before rendering.",
+  "author": {
+    "name": "VibePaper",
+    "email": "pixelarrayai@gmail.com"
+  },
+  "homepage": "https://vibepaper.io",
+  "repository": "https://github.com/starrank-soft/vibepaper-plugin",
+  "license": "MIT"
+}

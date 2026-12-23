@@ -1,69 +1,95 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="VibePaper"></p>
+<p align="center"><img src="assets/logo.svg" width="72" alt="VibePaper"></p>
 
 # VibePaper
 
-**Write a shot, not a wish.** Cinematic AI video, image, audio and text generation for Cursor, Grok Bot and any MCP client, powered by [VibePaper](https://vibepaper.io).
+Install once to get eight creative skills in Claude Code, Codex, Antigravity or Cursor. The plugin includes a connection to [VibePaper](https://vibepaper.io) for image, video, audio and text models, editing and canvas work.
 
-Describe the frame, the camera move and the light. Your agent picks the model, quotes the credits, renders the result, and can place it on your VibePaper canvas.
+## Install from GitHub
 
-This plugin connects your agent to VibePaper's hosted MCP server at `https://mcp.vibepaper.io/mcp`. You sign in with your VibePaper account through OAuth. There is no API key to copy. Generations are charged to your VibePaper credits and also appear in your VibePaper History under **MCP & CLI**.
+Use the command for your client. Run it in a terminal with the current client installed. No separate skill installer, API key or manual MCP configuration is needed.
 
-## What you can do
+### [Claude Code](https://code.claude.com/docs/en/plugins/install)
 
-- **Video**: text to video and image to video with Seedance 2.5, Seedance 2.0, Kling 3.0 Omni, Veo 3.1, Wan 3.0, Vidu q3 Pro, MiniMax Hailuo 2.3, PixVerse V6 and HeyGen avatar video.
-- **Images**: text to image and image to image with GPT-Image-2.5, GPT-Image-2, Banana 2, Banana 2 Lite, Banana Pro, Seedream 5.0 Pro, Wan 2.7 Image Pro, Z-Image Turbo and Midjourney V8.2.
-- **Edits**: image edit and expand, upscale, background cutout, trim, compose, and extracting a frame from a video.
-- **Audio**: voiceover and text to speech with ElevenLabs, MiniMax Speech, Fish Audio and Doubao TTS, and music with MiniMax Music 2.6.
-- **Text**: GPT, Gemini, DeepSeek and Seed text models.
-- **Canvas**: read and edit a live VibePaper canvas and import results onto it.
+```sh
+claude plugin install vibepaper --marketplace starrank-soft/vibepaper-plugin
+```
 
-The live model list comes from `list_models`, and it changes as VibePaper adds models.
+### [Codex](https://developers.openai.com/plugins/build/plugins)
 
-## Install
+```sh
+codex plugin marketplace add starrank-soft/vibepaper-plugin && codex plugin add vibepaper@vibepaper-plugins
+```
 
-1. Open **Cursor Settings → Plugins** (or Customize) and search for **VibePaper**.
-2. Click **Install**.
-3. Approve the VibePaper sign-in and consent page when it opens.
+If you already added the marketplace, run only the command after `&&`.
 
-## Skills
+### [Antigravity](https://antigravity.google/docs/plugins/)
+
+```sh
+agy plugin install https://github.com/starrank-soft/vibepaper-plugin
+```
+
+If sign-in is pending, open `/plugin`, select **Installed → VibePaper → Sign in**.
+
+### [Cursor](https://cursor.com/docs/plugins)
+
+To install as a local plugin, use Git, then restart Cursor. This requires local plugins to be allowed by your organization.
+
+```sh
+git clone --depth 1 https://github.com/starrank-soft/vibepaper-plugin.git "$HOME/.cursor/plugins/local/vibepaper"
+```
+
+Use `git -C "$HOME/.cursor/plugins/local/vibepaper" pull --ff-only` for updates to this clone. If you already use a managed installation, keep a single copy of the plugin enabled.
+
+## Install a local build
+
+Extract the ZIP and keep the entire `vibepaper` directory, including its hidden files. From inside that directory or a local checkout, choose one option. Keep the source directory in place for clients that register a local marketplace.
+
+| Client | Local installation |
+| --- | --- |
+| Claude Code | `claude plugin install vibepaper --marketplace "$PWD"` |
+| Codex | `codex plugin marketplace add "$PWD" && codex plugin add vibepaper@vibepaper-plugins` |
+| Antigravity | `agy plugin install "$PWD"` |
+| Cursor | Place the extracted folder at `~/.cursor/plugins/local/vibepaper/` and restart Cursor. To test one CLI session, use `cursor-agent --plugin-dir "$PWD"`. |
+
+## First use
+
+Start a new conversation. Approve the VibePaper OAuth connection when your client prompts you. Try a read-only request first.
+
+> Check my VibePaper credit balance. Do not generate anything.
+
+You can also try “Write a five-second tracking shot for a perfume ad” without calling any tools. For a cost preview, ask “Compare the estimated credits for a five-second product clip on two video models. Stop before rendering.”
+
+Generation and editing use your VibePaper credits. The skills ask for approval before spending. Check the live model list with `list_models`. Jobs appear in VibePaper History under **MCP & CLI**.
+
+## Included skills
 
 | Skill | Use it for |
 | --- | --- |
-| `vibepaper-guide` | The tool flow, uploads, credits and errors. Agents read this first. |
-| `vibepaper-generate-image` | Text to image and image to image |
-| `vibepaper-generate-video` | Text to video and image to video |
-| `vibepaper-compare-models` | The same prompt across several models, side by side |
-| `vibepaper-cinematic-prompting` | Shot, camera, lens, light, grade and storyboard prompts |
-| `vibepaper-credits-and-cost` | Balance, membership and cost estimates before spending |
-| `vibepaper-iterate-and-edit` | Variations, edits, upscales, cutouts, extending clips |
-| `vibepaper-voice-and-music` | Voiceover, TTS and music |
+| `vibepaper-guide` | Verify the connection, upload references and work with a canvas |
+| `vibepaper-generate-image` | Create images from text or references |
+| `vibepaper-generate-video` | Turn text or images into video |
+| `vibepaper-compare-models` | Compare models on the same prompt |
+| `vibepaper-cinematic-prompting` | Write shots, camera movements, lighting and storyboards |
+| `vibepaper-credits-and-cost` | Check your balance, membership and estimated costs |
+| `vibepaper-iterate-and-edit` | Make variations, edit, upscale, cut out or extend |
+| `vibepaper-voice-and-music` | Create voiceovers, speech and music |
 
-## MCP
+Some clients prefix skills with `vibepaper:`. You can ask in plain language in any client. If skills appear but tools are missing, check that the plugin and its `vibepaper` server are enabled. Reconnect through the client if authorization expired. If you previously configured `https://mcp.vibepaper.io/mcp` manually, avoid enabling two copies.
 
-```json
-{
-  "mcpServers": {
-    "vibepaper": {
-      "type": "http",
-      "url": "https://mcp.vibepaper.io/mcp"
-    }
-  }
-}
+## For maintainers
+
+Edit `plugin.json`, `mcp.json` and the eight directories under `skills/`. The [portable package](https://agent-plugins.org/) uses Streamable HTTP. Claude Code and Cursor share `.mcp.json`. Antigravity uses `mcp_config.json` on clients with portable loading disabled. The catalogs and compatibility files are generated and committed so the repository installs directly.
+
+Run these commands in a source checkout with Python 3.9 or later. The check and build run offline.
+
+```sh
+python3 scripts/plugin.py --sync
+python3 scripts/plugin.py
+python3 scripts/plugin.py --zip dist/vibepaper.zip
 ```
 
-Authorization uses OAuth 2.1 with PKCE and dynamic client registration. The server advertises its authorization server at `/.well-known/oauth-protected-resource`.
-
-## Example prompts
-
-- "Make a 5-second 16:9 video of a rain-soaked neon alley at night, slow dolly forward. Use Seedance 2.5."
-- "Generate a poster for a jazz night in three versions with GPT-Image-2.5 and Banana Pro, and compare them."
-- "How many credits do I have? What would a 10-second Veo 3.1 clip cost?"
-- "Upscale the last image and remove its background."
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+The archive command requires a new output path. For a release, bump the version in `plugin.json`, update [the changelog](CHANGELOG.md), refresh the generated files and test the local build in a clean profile. Expect eight skills and one VibePaper server in each client.
 
 ## Support
 
-[pixelarrayai@gmail.com](mailto:pixelarrayai@gmail.com) · [vibepaper.io/contact](https://vibepaper.io/contact) · [Privacy](https://vibepaper.io/privacy) · [Terms](https://vibepaper.io/terms)
+[Contact](https://vibepaper.io/contact) · [Email](mailto:pixelarrayai@gmail.com) · [Privacy](https://vibepaper.io/privacy) · [Terms](https://vibepaper.io/terms) · [MIT license](LICENSE)
