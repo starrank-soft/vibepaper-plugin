@@ -61,6 +61,8 @@ You can also try “Write a five-second tracking shot for a perfume ad” withou
 
 Generation and editing use your VibePaper credits. The skills ask for approval before spending. Check the live model list with `list_models`. Jobs appear in VibePaper History under **MCP & CLI**.
 
+If a task stops because of your balance or model access, follow the account guide in the reply. Check that the website shows the same account you connected. When you’re ready, say “continue” in the original chat. The agent will recheck access, review existing jobs and estimate the remaining work.
+
 ## Included skills
 
 | Skill | Use it for |

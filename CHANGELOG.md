@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Explain credit shortfalls and model access in chat, link to the account guide and recheck unfinished work before resuming.
+
 ## 1.1.0
 
 - Bundle the same eight skills for Claude Code, Codex, Antigravity and Cursor.

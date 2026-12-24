@@ -16,5 +16,5 @@ Read [vibepaper-guide](../vibepaper-guide/SKILL.md) before using VibePaper tools
 3. Image to video: get an `assetId` with `import_asset_url` or the upload flow. For Seedance 2.x references run `certify_asset` with `wait: true` first.
 4. Write one shot, not a wish: camera move, subject action, setting, light, lens, pace. Use `vibepaper-cinematic-prompting`.
 5. `estimate_generation_cost`. Video costs more than images: always state the estimate and get a yes.
-6. `create_generation` (no wait), tell the user it is rendering, then `wait_generation_job`.
+6. Call `create_generation` (no wait). Only announce rendering once a job ID is returned, then use `wait_generation_job`.
 7. Return the clip with model, duration and credits. Offer the next step: another take, a different model (`vibepaper-compare-models`), extend from the last frame (`extract_frame` → image to video), or upscale.

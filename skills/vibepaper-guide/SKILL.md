@@ -25,7 +25,7 @@ If the tools are missing, check that the plugin and its MCP server are enabled, 
 1. `list_models` with `kind` set to `image`, `video`, `audio` or `text`. Never guess a model id; copy it from this list.
 2. `get_model_schema` for the chosen model: allowed params (aspect ratio, duration, resolution, audio, seed…) and pricing.
 3. `estimate_generation_cost` with the exact `model`, `prompt`, `params`, `assetIds` and `outputCount` you plan to submit.
-4. Show the estimated credits, including the total for a batch. Get approval before spending. If the settings change the cost, estimate again.
+4. Check access and the full estimate as described under Credits. Show the cost and get approval before spending.
 5. `create_generation`. Pass `wait: true` for images; for video submit, then `wait_generation_job` (videos can take minutes).
 6. Show the outputs as links or inline media, with the model name and the credits spent.
 
@@ -43,7 +43,15 @@ If the tools are missing, check that the plugin and its MCP server are enabled, 
 
 ## Credits
 
-`account_status` returns the points balance and membership tier. If the balance is below the estimate, say so and point them to https://vibepaper.io to top up instead of submitting.
+Compare the estimate with `pointsRemaining`. Use `account_status` if the balance is missing and before a batch. Compare the total for all planned jobs with the balance once, excluding mutually exclusive alternatives. With `positiveBalanceRequired`, zero up front means usage is billed later and a positive balance is needed.
+
+Follow these steps if an estimate returns `accessIssue`, the planned work exceeds the balance, or a submission, Canvas action or job reports `INSUFFICIENT_POINTS`, `INSUFFICIENT_BALANCE`, `PAID_CREDITS_REQUIRED` or `MODEL_SUBSCRIPTION_REQUIRED`.
+
+- Pause new submissions. In the user's language, explain what stopped and what has already run. Give the estimate, available credits and shortfall when known. Distinguish paid credits and model access from a low balance. Extra credits cannot unlock a restricted model. For team allocations, suggest checking with the team owner.
+- Include one clickable [VibePaper credits and model access](https://vibepaper.io/workspace/subscription?tab=access) link in the reply. Prefer the returned `accessIssue.guideUrl` or `creditGuideUrl`. Ask the user to check the same VibePaper account, then return here and say “continue”. Never open checkout or request payment details.
+- On “continue”, check `account_status` and re-estimate the remaining work using the original settings and asset IDs. Check existing job IDs first. Skip completed or pending work and resolve ambiguous submissions before retrying. Get approval for any unapproved or changed cost or scope. Never retry automatically.
+
+If the user only asks for their balance and it is empty, include the same information link without a retry prompt. A balance check or quote alone never authorizes spending. Omit the link for unrelated failures and for work the account can cover.
 
 ## Canvas
 
@@ -54,7 +62,6 @@ Pass `canvas.id` as `canvasId` to `canvas_read`, `canvas_query`, `canvas_edit`, 
 ## Errors
 
 - 401: reconnect the plugin.
-- Insufficient points: report balance and estimate; do not retry.
 - Validation errors: re-read `get_model_schema` and fix params; do not invent fields.
-- A job that fails: report the error text, offer one sensible retry (another model or simpler params).
+- For other job failures, explain the error and offer one appropriate next step.
 - `cancel_generation_job` / `cancel_edit_job` stop jobs the user no longer wants.

@@ -16,6 +16,6 @@ Read [vibepaper-guide](../vibepaper-guide/SKILL.md) before using VibePaper tools
    Take ids from `list_models`.
 2. `get_model_schema` for each; map shared settings (aspect ratio, duration) to each model's own param names. Note where a model cannot match.
 3. `estimate_generation_cost` for each and show a total. For a price comparison, stop here. For a render comparison, get approval for the whole batch.
-4. Submit all with `create_generation` (no wait), then `wait_generation_job` for each.
+4. After the batch passes the credit check in the guide, submit with `create_generation` (no wait), then `wait_generation_job` for each.
 5. Present a compact table: model, output link, time taken, credits, and one line on what it did well or badly (prompt adherence, motion, faces, text, light).
 6. Recommend one model for this kind of shot and say why. Do not claim a model is best in general.
